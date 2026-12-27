@@ -1,6 +1,6 @@
 {
-  "version": "2.9.12",
-  "url": "https://github.com/Userohmhub/q7v-site-f3c9/releases/download/v2.9.12/DotcomMacro-2.9.12.exe",
-  "sha256": "2072bdb41ed3246d987b9aef4c3702ca8d88e52345b8e6ecf26a12fec42b149b",
-  "notes": "Bar reader: jump guard added. Backdrop: NV12 decode, 120 fps clips play at the right speed, less stutter at 2x."
+  "version": "2.9.13",
+  "url": "https://github.com/Userohmhub/q7v-site-f3c9/releases/download/v2.9.13/DotcomMacro-2.9.13.exe",
+  "sha256": "003eee2f13f7f59f460fc4454f600c21688cbaa9aa7372846b2002756c432caf",
+  "notes": "Nevermoor rod: the reader locks on to the wide cyan bar, so a reel is no longer dropped when the ice beam hides the fish pillar; the frozen state no longer flaps. Status panel corners are round with a nearly solid fill. Webhook JSON escaping and HTTPS check."
 }
