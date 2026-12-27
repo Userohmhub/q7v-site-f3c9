@@ -1,0 +1,6 @@
+{
+  "version": "2.9.12",
+  "url": "https://github.com/Userohmhub/q7v-site-f3c9/releases/download/v2.9.12/DotcomMacro-2.9.12.exe",
+  "sha256": "fc160f8185225eee99d68fd15bc433b3ff81bd1500919da9eb5d8b0c2206b528",
+  "notes": "Bar reader: jump guard added. Backdrop: NV12 decode, 120 fps clips play at the right speed, less stutter at 2x."
+}
