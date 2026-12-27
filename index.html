@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dotcom Macro - Update</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+      font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, #1d2b4a, #0a0f18 60%); color: #e7edf7; }
+    main { width: min(560px, 92vw); padding: 32px; border-radius: 18px;
+      background: rgba(16, 22, 34, .82); border: 1px solid #24304a; box-shadow: 0 24px 70px rgba(0, 0, 0, .55); }
+    h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: .3px; }
+    .sub { color: #8fa2c0; font-size: 13px; margin-bottom: 22px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #1e283a; font-size: 14px; }
+    .row span:last-child { color: #9fd4ff; font-variant-numeric: tabular-nums; }
+    pre { white-space: pre-wrap; font: 13px/1.55 ui-monospace, Consolas, monospace; background: #0d1420;
+      border: 1px solid #1e283a; border-radius: 12px; padding: 14px; margin: 18px 0; color: #c6d5ea; }
+    a.btn { display: inline-block; padding: 12px 20px; border-radius: 12px; background: #2f7cf6; color: #fff; text-decoration: none; font-weight: 600; }
+    a.btn[aria-disabled="true"] { background: #26324a; color: #7d8ca6; pointer-events: none; }
+    .note { margin-top: 18px; font-size: 12px; color: #7f90aa; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Dotcom Macro</h1>
+    <div class="sub">Latest build - update manifest</div>
+    <div class="row"><span>Version</span><span id="version">-</span></div>
+    <div class="row"><span>SHA-256</span><span id="sha" style="font-size:12px">-</span></div>
+    <pre id="notes">Loading manifest.json ...</pre>
+    <a id="download" class="btn" aria-disabled="true" href="#">Download</a>
+    <div class="note">The macro reads this same manifest.json and shows a new version prompt on start.</div>
+  </main>
+  <script>
+    fetch("manifest.json", { cache: "no-store" }).then((r) => r.json()).then((m) => {
+      document.getElementById("version").textContent = m.version || "-";
+      document.getElementById("sha").textContent = m.sha256 || "-";
+      document.getElementById("notes").textContent = m.notes || "(no notes)";
+      const a = document.getElementById("download");
+      if (m.url && m.sha256 && m.sha256.length === 64) { a.href = m.url; a.removeAttribute("aria-disabled"); }
+    }).catch((e) => { document.getElementById("notes").textContent = "manifest.json could not be read: " + e; });
+  </script>
+</body>
+</html>
